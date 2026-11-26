@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let closeMenuTimer = null;
   let toastTimer = null;
 
-  // 3. Fungsi pembantu notifikasi singkat untuk tautan Tahap 2 (Proyek & Kontak)
+  // 3. Notifikasi singkat untuk tautan yang disiapkan untuk Tahap 2 (Proyek & Kontak)
   const showStageNotice = (message) => {
     let toast = document.getElementById('stage-notice-toast');
 
@@ -37,13 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
       toast.setAttribute('role', 'status');
       toast.setAttribute('aria-live', 'polite');
       toast.className =
-        'fixed bottom-5 right-5 z-50 max-w-xs sm:max-w-sm px-4 py-3 rounded-xl bg-slate-900 border border-emerald-400/40 text-slate-100 text-sm shadow-xl flex items-center gap-3 transition-opacity duration-200';
+        'fixed bottom-5 right-5 z-50 max-w-xs sm:max-w-sm px-4 py-3 rounded-xl bg-ocean-850 border border-sky-400/40 text-slate-100 text-sm shadow-xl flex items-center gap-3 transition-opacity duration-200';
       document.body.appendChild(toast);
     }
 
     toast.innerHTML = '';
     const dot = document.createElement('span');
-    dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+    dot.className = 'w-2 h-2 rounded-full bg-sky-400 shrink-0';
     dot.setAttribute('aria-hidden', 'true');
 
     const text = document.createElement('span');
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3200);
   };
 
-  // 4. Kontrol menu hamburger responsif (FR-04, FR-05, FR-06)
+  // 4. Kontrol menu hamburger responsif
   const setMobileMenuState = (isOpen) => {
     if (!mobileMenuBtn || !mobileMenu) return;
 
@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Tutup menu mobile saat menekan tombol Escape untuk aksesibilitas keyboard
+  // Tutup menu mobile saat menekan tombol Escape
   document.addEventListener('keydown', (event) => {
     if (
       event.key === 'Escape' &&
@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Tutup menu mobile jika pengguna mengklik di luar area navbar/menu
+  // Tutup menu mobile saat mengklik di luar area navbar/menu
   document.addEventListener('click', (event) => {
     if (
       mobileMenu &&
@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Reset menu mobile jika layar diperbesar ke ukuran desktop (>= 768px)
+  // Tutup menu mobile jika layar diperbesar ke desktop (>= 768px)
   window.addEventListener('resize', () => {
     if (
       window.innerWidth >= 768 &&
@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const updateActiveNavigation = () => {
     const navHeight = navbar ? navbar.offsetHeight : 72;
     const scrollMarker = window.scrollY + navHeight + 48;
-    let activeSectionId = '';
+    let activeSectionId = sections.length > 0 ? sections[0].id : 'hero';
 
     sections.forEach((section) => {
       const sectionTop = section.offsetTop;
@@ -179,28 +179,38 @@ document.addEventListener('DOMContentLoaded', () => {
       const href = link.getAttribute('href');
       if (!href || !href.startsWith('#')) return;
 
+      const isMobile = Boolean(link.closest('#mobile-menu'));
       const isActive = href === `#${activeSectionId}`;
-      if (isActive) {
-        link.classList.add('text-emerald-400', 'font-semibold');
-        link.classList.remove('text-slate-300', 'text-slate-200');
-        link.setAttribute('aria-current', 'page');
-      } else {
-        link.classList.remove('text-emerald-400', 'font-semibold');
-        link.removeAttribute('aria-current');
-        if (link.closest('#mobile-menu')) {
+
+      if (isMobile) {
+        if (isActive) {
+          link.classList.add('text-sky-400', 'bg-ocean-850/70');
+          link.classList.remove('text-slate-200');
+          link.setAttribute('aria-current', 'page');
+        } else if (!link.classList.contains('bg-rose-600')) {
+          link.classList.remove('text-sky-400', 'bg-ocean-850/70');
           link.classList.add('text-slate-200');
+          link.removeAttribute('aria-current');
+        }
+      } else {
+        if (isActive) {
+          link.classList.add('text-sky-400', 'border-sky-400');
+          link.classList.remove('text-slate-300', 'border-transparent');
+          link.setAttribute('aria-current', 'page');
         } else {
-          link.classList.add('text-slate-300');
+          link.classList.remove('text-sky-400', 'border-sky-400');
+          link.classList.add('text-slate-300', 'border-transparent');
+          link.removeAttribute('aria-current');
         }
       }
     });
 
     if (navbar) {
       const isScrolled = window.scrollY > 16;
-      navbar.classList.toggle('bg-slate-950/95', isScrolled);
+      navbar.classList.toggle('bg-ocean-950/95', isScrolled);
       navbar.classList.toggle('shadow-lg', isScrolled);
-      navbar.classList.toggle('shadow-slate-950/60', isScrolled);
-      navbar.classList.toggle('bg-slate-950/80', !isScrolled);
+      navbar.classList.toggle('shadow-ocean-950/70', isScrolled);
+      navbar.classList.toggle('bg-ocean-900/85', !isScrolled);
     }
   };
 
