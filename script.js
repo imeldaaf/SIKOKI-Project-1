@@ -1,168 +1,238 @@
 /**
- * Portfolio Website - Script Interaktivitas (Tahap 1)
- * Komunitas: SIKOKI - Universitas Nusantara PGRI Kediri
- * Standar: Vanilla JavaScript, performa tinggi, aksesibel (WCAG AA)
+ * Website Portofolio Pribadi - Script Interaktivitas (Tahap 1)
+ * Mahasiswa Sistem Informasi Semester 5 - Universitas Nusantara PGRI Kediri
+ * Komunitas: SIKOKI
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Inisialisasi Lucide Icons jika library tersedia melalui CDN
+  // 1. Inisialisasi Lucide Icons jika tersedia melalui CDN
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
     try {
       window.lucide.createIcons();
-    } catch (err) {
-      console.warn('Lucide icons gagal diinisialisasi:', err);
+    } catch (error) {
+      console.warn('Lucide icons gagal dimuat:', error);
     }
   }
 
-  // --- Seleksi Elemen DOM ---
+  // 2. Seleksi elemen DOM utama
+  const navbar = document.getElementById('navbar');
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   const iconHamburger = document.getElementById('icon-hamburger');
   const iconClose = document.getElementById('icon-close');
   const navLinks = document.querySelectorAll('.nav-link');
-  const navbar = document.getElementById('navbar');
+  const sections = document.querySelectorAll('main section[id]');
 
-  // --- Fungsi Navigasi Mobile (FR-04, FR-05, FR-06) ---
-  const toggleMobileMenu = (forceState = null) => {
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let closeMenuTimer = null;
+  let toastTimer = null;
+
+  // 3. Fungsi pembantu notifikasi singkat untuk tautan Tahap 2 (Proyek & Kontak)
+  const showStageNotice = (message) => {
+    let toast = document.getElementById('stage-notice-toast');
+
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'stage-notice-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      toast.className =
+        'fixed bottom-5 right-5 z-50 max-w-xs sm:max-w-sm px-4 py-3 rounded-xl bg-slate-900 border border-emerald-400/40 text-slate-100 text-sm shadow-xl flex items-center gap-3 transition-opacity duration-200';
+      document.body.appendChild(toast);
+    }
+
+    toast.innerHTML = '';
+    const dot = document.createElement('span');
+    dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+    dot.setAttribute('aria-hidden', 'true');
+
+    const text = document.createElement('span');
+    text.textContent = message;
+
+    toast.appendChild(dot);
+    toast.appendChild(text);
+    toast.classList.remove('hidden', 'opacity-0');
+
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+    }
+
+    toastTimer = setTimeout(() => {
+      toast.classList.add('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, motionQuery.matches ? 0 : 200);
+    }, 3200);
+  };
+
+  // 4. Kontrol menu hamburger responsif (FR-04, FR-05, FR-06)
+  const setMobileMenuState = (isOpen) => {
     if (!mobileMenuBtn || !mobileMenu) return;
 
-    const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-    const nextState = forceState !== null ? forceState : !isExpanded;
+    if (closeMenuTimer) {
+      clearTimeout(closeMenuTimer);
+      closeMenuTimer = null;
+    }
 
-    mobileMenuBtn.setAttribute('aria-expanded', String(nextState));
+    mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    mobileMenuBtn.setAttribute(
+      'aria-label',
+      isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'
+    );
 
-    if (nextState) {
-      // Buka menu
+    if (iconHamburger && iconClose) {
+      iconHamburger.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+    }
+
+    if (isOpen) {
       mobileMenu.classList.remove('hidden');
-      // Berikan sedikit jeda untuk animasi transisi jika ada
-      requestAnimationFrame(() => {
+      if (motionQuery.matches) {
         mobileMenu.classList.remove('opacity-0', '-translate-y-2');
         mobileMenu.classList.add('opacity-100', 'translate-y-0');
-      });
-      if (iconHamburger && iconClose) {
-        iconHamburger.classList.add('hidden');
-        iconClose.classList.remove('hidden');
+      } else {
+        requestAnimationFrame(() => {
+          mobileMenu.classList.remove('opacity-0', '-translate-y-2');
+          mobileMenu.classList.add('opacity-100', 'translate-y-0');
+        });
       }
-      mobileMenuBtn.setAttribute('aria-label', 'Tutup menu navigasi');
     } else {
-      // Tutup menu
       mobileMenu.classList.remove('opacity-100', 'translate-y-0');
       mobileMenu.classList.add('opacity-0', '-translate-y-2');
-      setTimeout(() => {
+
+      const delay = motionQuery.matches ? 0 : 200;
+      closeMenuTimer = setTimeout(() => {
         mobileMenu.classList.add('hidden');
-      }, 200);
-      if (iconHamburger && iconClose) {
-        iconHamburger.classList.remove('hidden');
-        iconClose.classList.add('hidden');
-      }
-      mobileMenuBtn.setAttribute('aria-label', 'Buka menu navigasi');
+        closeMenuTimer = null;
+      }, delay);
     }
   };
 
-  if (mobileMenuBtn) {
-    mobileMenuBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleMobileMenu();
+  if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isCurrentlyOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      setMobileMenuState(!isCurrentlyOpen);
     });
   }
 
-  // Tutup menu mobile ketika salah satu tautan dipilih (FR-06)
+  // Tutup menu mobile otomatis saat tautan navigasi diklik
   navLinks.forEach((link) => {
     link.addEventListener('click', () => {
       if (mobileMenuBtn && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
-        toggleMobileMenu(false);
+        setMobileMenuState(false);
       }
     });
   });
 
-  // Tutup menu jika pengguna menekan tombol Escape (Aksesibilitas)
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mobileMenuBtn && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
-      toggleMobileMenu(false);
+  // Tutup menu mobile saat menekan tombol Escape untuk aksesibilitas keyboard
+  document.addEventListener('keydown', (event) => {
+    if (
+      event.key === 'Escape' &&
+      mobileMenuBtn &&
+      mobileMenuBtn.getAttribute('aria-expanded') === 'true'
+    ) {
+      setMobileMenuState(false);
       mobileMenuBtn.focus();
     }
   });
 
-  // Tutup menu jika mengklik di luar area navigasi
-  document.addEventListener('click', (e) => {
+  // Tutup menu mobile jika pengguna mengklik di luar area navbar/menu
+  document.addEventListener('click', (event) => {
     if (
       mobileMenu &&
-      !mobileMenu.contains(e.target) &&
       mobileMenuBtn &&
-      !mobileMenuBtn.contains(e.target) &&
-      mobileMenuBtn.getAttribute('aria-expanded') === 'true'
+      mobileMenuBtn.getAttribute('aria-expanded') === 'true' &&
+      !mobileMenu.contains(event.target) &&
+      !mobileMenuBtn.contains(event.target)
     ) {
-      toggleMobileMenu(false);
+      setMobileMenuState(false);
     }
   });
 
-  // --- Scroll Spy & Active Nav Link Highlighting ---
-  const sections = document.querySelectorAll('section[id]');
+  // Reset menu mobile jika layar diperbesar ke ukuran desktop (>= 768px)
+  window.addEventListener('resize', () => {
+    if (
+      window.innerWidth >= 768 &&
+      mobileMenuBtn &&
+      mobileMenuBtn.getAttribute('aria-expanded') === 'true'
+    ) {
+      setMobileMenuState(false);
+    }
+  });
 
-  const handleScrollSpy = () => {
-    const scrollPosition = window.scrollY + 120; // Offset navbar
+  // 5. Scroll Spy & Feedback Visual Navbar saat halaman digulir
+  const updateActiveNavigation = () => {
+    const navHeight = navbar ? navbar.offsetHeight : 72;
+    const scrollMarker = window.scrollY + navHeight + 48;
+    let activeSectionId = '';
 
     sections.forEach((section) => {
       const sectionTop = section.offsetTop;
-      const sectionHeight = section.offsetHeight;
-      const sectionId = section.getAttribute('id');
-
-      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-        navLinks.forEach((link) => {
-          if (link.getAttribute('href') === `#${sectionId}`) {
-            link.classList.add('text-emerald-400', 'font-semibold');
-            link.classList.remove('text-slate-300');
-            link.setAttribute('aria-current', 'page');
-          } else if (link.getAttribute('href').startsWith('#')) {
-            link.classList.remove('text-emerald-400', 'font-semibold');
-            link.classList.add('text-slate-300');
-            link.removeAttribute('aria-current');
-          }
-        });
+      const sectionBottom = sectionTop + section.offsetHeight;
+      if (scrollMarker >= sectionTop && scrollMarker < sectionBottom) {
+        activeSectionId = section.id;
       }
     });
 
-    // Shadow & visual feedback pada navbar saat di-scroll
-    if (navbar) {
-      if (window.scrollY > 20) {
-        navbar.classList.add('bg-slate-950/90', 'shadow-lg', 'shadow-slate-950/50', 'backdrop-blur-md');
-        navbar.classList.remove('bg-slate-950/60');
+    navLinks.forEach((link) => {
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+
+      const isActive = href === `#${activeSectionId}`;
+      if (isActive) {
+        link.classList.add('text-emerald-400', 'font-semibold');
+        link.classList.remove('text-slate-300', 'text-slate-200');
+        link.setAttribute('aria-current', 'page');
       } else {
-        navbar.classList.remove('bg-slate-950/90', 'shadow-lg', 'shadow-slate-950/50');
-        navbar.classList.add('bg-slate-950/60');
+        link.classList.remove('text-emerald-400', 'font-semibold');
+        link.removeAttribute('aria-current');
+        if (link.closest('#mobile-menu')) {
+          link.classList.add('text-slate-200');
+        } else {
+          link.classList.add('text-slate-300');
+        }
       }
+    });
+
+    if (navbar) {
+      const isScrolled = window.scrollY > 16;
+      navbar.classList.toggle('bg-slate-950/95', isScrolled);
+      navbar.classList.toggle('shadow-lg', isScrolled);
+      navbar.classList.toggle('shadow-slate-950/60', isScrolled);
+      navbar.classList.toggle('bg-slate-950/80', !isScrolled);
     }
   };
 
-  window.addEventListener('scroll', handleScrollSpy, { passive: true });
-  handleScrollSpy(); // Panggil saat awal render
+  window.addEventListener('scroll', updateActiveNavigation, { passive: true });
+  updateActiveNavigation();
 
-  // --- Smooth Scrolling dengan Offset Navbar ---
+  // 6. Smooth Scrolling dengan Offset Navbar & Penanganan Tautan Tahap 2
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#') return;
+    anchor.addEventListener('click', (event) => {
+      const targetId = anchor.getAttribute('href');
+      if (!targetId || targetId === '#') return;
 
       const targetElement = document.querySelector(targetId);
-      if (targetElement) {
-        e.preventDefault();
-        const navHeight = navbar ? navbar.offsetHeight : 70;
-        const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
 
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (targetElement) {
+        event.preventDefault();
+        const navHeight = navbar ? navbar.offsetHeight : 72;
+        const targetTop =
+          targetElement.getBoundingClientRect().top + window.scrollY - navHeight;
 
         window.scrollTo({
-          top: targetPosition,
-          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+          top: Math.max(0, targetTop),
+          behavior: motionQuery.matches ? 'auto' : 'smooth',
         });
 
-        // Set fokus ke target section untuk screen reader & keyboard navigation
         targetElement.setAttribute('tabindex', '-1');
         targetElement.focus({ preventScroll: true });
+      } else if (targetId === '#projects' || targetId === '#contact') {
+        event.preventDefault();
+        const label = targetId === '#projects' ? 'Bagian Proyek' : 'Bagian Kontak';
+        showStageNotice(`${label} disiapkan untuk pengembangan Tahap 2.`);
       }
     });
   });
-
-  // Log konfirmasi kesiapan
-  console.log('Portofolio Pribadi (SIKOKI - Tahap 1): Siap dan aktif.');
 });

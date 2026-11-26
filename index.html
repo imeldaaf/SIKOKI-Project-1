@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO & Metadata -->
+  <title>Rian Pratama | Web Developer &amp; UI/UX Enthusiast</title>
+  <meta name="description" content="Portofolio pribadi mahasiswa Program Studi Sistem Informasi Semester 5 Universitas Nusantara PGRI Kediri dan anggota komunitas SIKOKI. Web Developer & UI/UX Enthusiast.">
+  <meta name="author" content="Rian Pratama">
+  <meta name="theme-color" content="#020617">
+
+  <!-- Google Fonts: Plus Jakarta Sans (Heading) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN Resmi -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              900: '#0f172a',
+              950: '#020617',
+            },
+            emerald: {
+              400: '#34d399',
+              500: '#10b981',
+            },
+            cyan: {
+              400: '#22d3ee',
+              500: '#06b6d4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
+  <!-- Gaya Kustom, Fallback, dan Aksesibilitas -->
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #020617; /* slate-950 */
+      color: #f1f5f9; /* slate-100 */
+    }
+
+    h1, h2, h3, h4, h5, h6, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Fallback ukuran ikon bila Lucide belum termuat */
+    [data-lucide] {
+      display: inline-block;
+      vertical-align: middle;
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    /* Indikator fokus keyboard yang jelas untuk aksesibilitas */
+    :focus-visible {
+      outline: 2px solid #34d399;
+      outline-offset: 3px;
+    }
+
+    /* Hilangkan outline pada container section saat menerima fokus navigasi */
+    section[tabindex="-1"]:focus {
+      outline: none;
+    }
+
+    /* Hormati preferensi pengurangan animasi pengguna */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+
+  <!-- Logika Interaksi Vanilla JavaScript (Tahap 1) -->
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-emerald-400/30 selection:text-emerald-300">
+
+  <!-- Skip to Content untuk Navigasi Keyboard & Screen Reader -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-emerald-400 focus:text-slate-950 focus:font-semibold focus:rounded-lg shadow-lg">
+    Lewati ke konten utama
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: NAVBAR - Navigasi sticky, logo teks, dan menu responsif     -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 w-full">
+    <nav id="navbar" class="w-full bg-slate-950/80 backdrop-blur-md border-b border-slate-800 transition-all duration-200" aria-label="Navigasi Utama">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+
+        <!-- Logo Teks Nama Pemilik (Ganti dengan nama lengkap Anda) -->
+        <a href="#hero" class="group inline-flex items-center gap-2.5 text-lg sm:text-xl font-heading font-extrabold tracking-tight text-white hover:text-emerald-400 transition-colors shrink-0" aria-label="Kembali ke bagian atas beranda Rian Pratama">
+          <span class="w-8 h-8 rounded-lg bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-sm font-mono text-emerald-400 group-hover:scale-105 transition-transform" aria-hidden="true">
+            &lt;/&gt;
+          </span>
+          <span>Rian Pratama<span class="text-emerald-400">.</span></span>
+        </a>
+
+        <!-- Menu Navigasi Desktop -->
+        <ul class="hidden md:flex items-center gap-1 lg:gap-2">
+          <li>
+            <a href="#about" class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-emerald-400 rounded-lg hover:bg-slate-900/70 transition-colors">
+              Tentang
+            </a>
+          </li>
+          <li>
+            <a href="#skills" class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-emerald-400 rounded-lg hover:bg-slate-900/70 transition-colors">
+              Keahlian
+            </a>
+          </li>
+          <li>
+            <a href="#projects" class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-emerald-400 rounded-lg hover:bg-slate-900/70 transition-colors">
+              Proyek
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-emerald-400 rounded-lg hover:bg-slate-900/70 transition-colors">
+              Kontak
+            </a>
+          </li>
+        </ul>
+
+        <!-- Tombol Hamburger Mobile -->
+        <div class="flex items-center md:hidden">
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-900 border border-transparent hover:border-slate-800 transition-colors"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Buka menu navigasi"
+          >
+            <!-- Ikon Hamburger (Inline SVG agar tetap tampil meski CDN ikon gagal) -->
+            <svg id="icon-hamburger" class="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+            <!-- Ikon Tutup (X) -->
+            <svg id="icon-close" class="hidden w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel Menu Dropdown Mobile -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-1 transition-all duration-200 opacity-0 -translate-y-2">
+        <a href="#about" class="nav-link block px-3.5 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-emerald-400 hover:bg-slate-900 transition-colors">
+          Tentang
+        </a>
+        <a href="#skills" class="nav-link block px-3.5 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-emerald-400 hover:bg-slate-900 transition-colors">
+          Keahlian
+        </a>
+        <a href="#projects" class="nav-link block px-3.5 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-emerald-400 hover:bg-slate-900 transition-colors">
+          Proyek
+        </a>
+        <a href="#contact" class="nav-link block px-3.5 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-emerald-400 hover:bg-slate-900 transition-colors">
+          Kontak
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Konten Utama -->
+  <main id="main-content" class="flex-grow">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: HERO - Identitas utama, peran, deskripsi, CTA, & foto       -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="relative overflow-hidden py-14 sm:py-20 lg:py-28 border-b border-slate-800/70">
+      <!-- Efek Cahaya Latar Dekoratif -->
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 sm:w-[480px] h-80 sm:h-[480px] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none -z-10" aria-hidden="true"></div>
+      <div class="absolute bottom-0 right-10 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -z-10" aria-hidden="true"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-16">
+
+          <!-- Kolom Teks Hero -->
+          <div class="w-full lg:w-3/5 text-center lg:text-left space-y-6">
+
+            <!-- Sapaan Singkat -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs sm:text-sm font-medium text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+              <span>Halo, saya</span>
+            </div>
+
+            <!-- Nama Lengkap & Peran -->
+            <div class="space-y-2.5">
+              <h1 class="text-3xl sm:text-5xl lg:text-6xl font-heading font-extrabold tracking-tight text-white leading-tight">
+                Rian Pratama
+              </h1>
+              <p class="text-xl sm:text-2xl font-heading font-semibold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+                Web Developer &amp; UI/UX Enthusiast
+              </p>
+            </div>
+
+            <!-- Deskripsi Singkat (Maksimal 2 kalimat) -->
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Saya mahasiswa Sistem Informasi yang tertarik pada pengembangan website dan desain antarmuka. Saya senang mempelajari teknologi baru serta membangun pengalaman digital yang fungsional dan mudah digunakan.
+            </p>
+
+            <!-- Info Akademik & Komunitas -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-400">
+              <div class="inline-flex items-center gap-1.5">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400" aria-hidden="true"></i>
+                <span>Sistem Informasi Semester 5 • UNP Kediri</span>
+              </div>
+              <div class="inline-flex items-center gap-1.5">
+                <i data-lucide="users" class="w-4 h-4 text-cyan-400" aria-hidden="true"></i>
+                <span>Komunitas SIKOKI</span>
+              </div>
+            </div>
+
+            <!-- Tombol CTA Utama -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 active:bg-emerald-500 rounded-xl shadow-lg shadow-emerald-400/20 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                <span>Lihat Proyek</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+              <a href="#about" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-xl transition-colors hover:text-white">
+                <i data-lucide="user" class="w-4 h-4 text-cyan-400" aria-hidden="true"></i>
+                <span>Tentang Saya</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Kolom Foto Profil (Bingkai Lingkaran) -->
+          <div class="w-full lg:w-2/5 flex justify-center">
+            <div class="relative group">
+              <!-- Ring Glow Dekoratif -->
+              <div class="absolute -inset-1.5 bg-gradient-to-tr from-emerald-400/40 via-cyan-400/30 to-emerald-400/40 rounded-full blur-md opacity-60 group-hover:opacity-90 transition duration-500" aria-hidden="true"></div>
+
+              <!-- Bingkai Foto Lingkaran -->
+              <div class="relative w-48 h-48 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full p-1.5 bg-slate-900 border-2 border-emerald-400/50 shadow-2xl overflow-hidden flex items-center justify-center">
+                <img
+                  src="assets/images/profile.jpg"
+                  alt="Foto profil Rian Pratama, Web Developer dan UI/UX Enthusiast"
+                  class="w-full h-full object-cover rounded-full"
+                  onerror="this.onerror=null; this.src='assets/images/profile.svg';"
+                >
+              </div>
+
+              <!-- Lencana Komunitas -->
+              <div class="absolute -bottom-2 right-2 sm:right-4 bg-slate-900/95 border border-slate-800 text-emerald-400 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-lg flex items-center gap-1.5 backdrop-blur-sm">
+                <i data-lucide="code-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>SIKOKI Dev</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: TENTANG SAYA - Latar belakang akademik, minat, & komunitas  -->
+    <!-- ===================================================================== -->
+    <section id="about" class="py-16 sm:py-24 border-b border-slate-800/70 bg-slate-950">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header Section -->
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+          <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold tracking-wider uppercase text-emerald-400 mb-2">
+            <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Profil Singkat</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white tracking-tight">
+            Tentang Saya
+          </h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-emerald-400 to-cyan-400 mx-auto mt-3 rounded-full" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+
+          <!-- Kartu Narasi Profil -->
+          <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4 shadow-lg">
+            <div class="flex items-center gap-3 pb-4 border-b border-slate-800">
+              <div class="p-2 rounded-lg bg-emerald-400/10 border border-emerald-400/20 text-emerald-400">
+                <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <h3 class="text-lg sm:text-xl font-heading font-bold text-white">
+                Latar Belakang &amp; Fokus
+              </h3>
+            </div>
+
+            <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+              Saya adalah mahasiswa semester 5 Program Studi <strong class="text-white font-semibold">Sistem Informasi di Universitas Nusantara PGRI Kediri</strong>. Saya memiliki minat utama di bidang pengembangan web frontend dan perancangan antarmuka pengguna (UI/UX) yang rapi serta mudah dipahami.
+            </p>
+
+            <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+              Di luar perkuliahan, saya aktif berkegiatan di komunitas koding <strong class="text-emerald-400 font-semibold">SIKOKI</strong> untuk berdiskusi, belajar bersama, dan mengasah kemampuan membangun halaman web statis yang semantik, aksesibel, serta responsif di berbagai ukuran layar.
+            </p>
+          </div>
+
+          <!-- Kartu Ringkasan Informasi Kunci -->
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+
+            <!-- Pendidikan -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex items-start gap-4 hover:border-slate-700 transition-colors">
+              <div class="p-2.5 rounded-lg bg-emerald-400/10 border border-emerald-400/20 text-emerald-400 shrink-0">
+                <i data-lucide="graduation-cap" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-medium">Pendidikan</p>
+                <p class="text-sm font-semibold text-white mt-0.5">S1 Sistem Informasi — Semester 5</p>
+                <p class="text-xs text-slate-400 mt-1">Universitas Nusantara PGRI Kediri</p>
+              </div>
+            </div>
+
+            <!-- Komunitas -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex items-start gap-4 hover:border-slate-700 transition-colors">
+              <div class="p-2.5 rounded-lg bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 shrink-0">
+                <i data-lucide="terminal" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-medium">Komunitas</p>
+                <p class="text-sm font-semibold text-white mt-0.5">SIKOKI (Komunitas Koding)</p>
+                <p class="text-xs text-slate-400 mt-1">Belajar &amp; kolaborasi pengembangan web</p>
+              </div>
+            </div>
+
+            <!-- Minat Utama -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex items-start gap-4 hover:border-slate-700 transition-colors">
+              <div class="p-2.5 rounded-lg bg-emerald-400/10 border border-emerald-400/20 text-emerald-400 shrink-0">
+                <i data-lucide="compass" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-medium">Minat Utama</p>
+                <p class="text-sm font-semibold text-white mt-0.5">Web Development &amp; UI/UX</p>
+                <p class="text-xs text-slate-400 mt-1">Antarmuka responsif, bersih, &amp; aksesibel</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: KEAHLIAN / TECH STACK - Teknologi yang digunakan/dipelajari -->
+    <!-- ===================================================================== -->
+    <section id="skills" class="py-16 sm:py-24 bg-slate-950">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header Section -->
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+          <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold tracking-wider uppercase text-cyan-400 mb-2">
+            <i data-lucide="cpu" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Kompetensi Teknis</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white tracking-tight">
+            Keahlian &amp; Tech Stack
+          </h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-emerald-400 to-cyan-400 mx-auto mt-3 rounded-full" aria-hidden="true"></div>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Teknologi dan perangkat yang aktif saya gunakan serta pelajari dalam membangun website dan desain antarmuka.
+          </p>
+        </div>
+
+        <!-- Grid Kategori Keahlian -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+
+          <!-- Kategori 1: Frontend -->
+          <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-emerald-400/40 transition-colors shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-5 pb-4 border-b border-slate-800">
+                <div class="p-2.5 rounded-lg bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">
+                  <i data-lucide="layout" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-heading font-bold text-white">Frontend</h3>
+                  <p class="text-xs text-slate-400">Struktur, gaya, dan interaktivitas web</p>
+                </div>
+              </div>
+
+              <ul class="space-y-3">
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="file-code-2" class="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true"></i>
+                    <span class="text-sm font-medium text-slate-200">HTML5 Semantik</span>
+                  </div>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">Digunakan</span>
+                </li>
+
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="palette" class="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true"></i>
+                    <span class="text-sm font-medium text-slate-200">CSS &amp; Tailwind CSS</span>
+                  </div>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">Digunakan</span>
+                </li>
+
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="code" class="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true"></i>
+                    <span class="text-sm font-medium text-slate-200">JavaScript (Vanilla)</span>
+                  </div>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">Dipelajari</span>
+                </li>
+
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true"></i>
+                    <span class="text-sm font-medium text-slate-200">Responsive Design</span>
+                  </div>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">Digunakan</span>
+                </li>
+              </ul>
+            </div>
+
+            <p class="text-xs text-slate-400 mt-6 pt-3 border-t border-slate-800">
+              Fokus pada struktur semantik dan tampilan adaptif.
+            </p>
+          </article>
+
+          <!-- Kategori 2: UI/UX & Design -->
+          <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-cyan-400/40 transition-colors shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-5 pb-4 border-b border-slate-800">
+                <div class="p-2.5 rounded-lg bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">
+                  <i data-lucide="pen-tool" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-heading font-bold text-white">UI/UX &amp; Design</h3>
+                  <p class="text-xs text-slate-400">Perancangan tata letak dan alur pengguna</p>
+                </div>
+              </div>
+
+              <ul class="space-y-3">
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="figma" class="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true"></i>
+                    <span class="text-sm font-medium text-slate-200">Figma (UI Layout)</span>
+                  </div>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">Digunakan</span>
+                </li>
+
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="layers" class="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true"></i>
+                    <span class="text-sm font-medium text-slate-200">Wireframing</span>
+                  </div>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">Digunakan</span>
+                </li>
+
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true"></i>
+                    <span class="text-sm font-medium text-slate-200">Interactive Prototyping</span>
+                  </div>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">Dipelajari</span>
+                </li>
+
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="accessibility" class="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true"></i>
+                    <span class="text-sm font-medium text-slate-200">Dasar Aksesibilitas</span>
+                  </div>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">Dipelajari</span>
+                </li>
+              </ul>
+            </div>
+
+            <p class="text-xs text-slate-400 mt-6 pt-3 border-t border-slate-800">
+              Menjaga konsistensi visual, keterbacaan, dan kontras warna.
+            </p>
+          </article>
+
+          <!-- Kategori 3: Tools & Workflow -->
+          <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-emerald-400/40 transition-colors shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-5 pb-4 border-b border-slate-800">
+                <div class="p-2.5 rounded-lg bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">
+                  <i data-lucide="wrench" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-heading font-bold text-white">Tools</h3>
+                  <p class="text-xs text-slate-400">Alat bantu kerja dan publikasi</p>
+                </div>
+              </div>
+
+              <ul class="space-y-3">
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="git-branch" class="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true"></i>
+                    <span class="text-sm font-medium text-slate-200">Git &amp; GitHub</span>
+                  </div>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">Digunakan</span>
+                </li>
+
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="globe" class="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true"></i>
+                    <span class="text-sm font-medium text-slate-200">GitHub Pages</span>
+                  </div>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">Digunakan</span>
+                </li>
+
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="terminal-square" class="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true"></i>
+                    <span class="text-sm font-medium text-slate-200">Visual Studio Code</span>
+                  </div>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">Digunakan</span>
+                </li>
+
+                <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div class="flex items-center gap-2.5">
+                    <i data-lucide="search" class="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true"></i>
+                    <span class="text-sm font-medium text-slate-200">Browser DevTools</span>
+                  </div>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">Dipelajari</span>
+                </li>
+              </ul>
+            </div>
+
+            <p class="text-xs text-slate-400 mt-6 pt-3 border-t border-slate-800">
+              Mendukung kolaborasi kode dan deployment statis.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Catatan Tahap Pengembangan: Bagian Proyek, Kontak, dan Footer akan ditambahkan pada Tahap 2 -->
+  </main>
+
+</body>
+</html>
